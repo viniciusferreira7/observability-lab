@@ -25,17 +25,17 @@ services:
     image: pgsty/mc:RELEASE.2026-10-26T0
     container_name: bucket
     restart: unless-stopped
-
     profiles: ["tools"]
     volumes:
       - ./config/mc:/root/.mc
-    entrypoint: >
-      /bin/sh -c "
-        mc rm -r --force silo/loki;
-      "
     depends_on:
       silo:
         condition: service_started
+    entrypoint: >
+      /bin/sh -c "
+        mc rm -r --force silo/loki;
+        mc mb silo/loki;
+      "
 
   tempo:
     image: grafana/tempo:r268-049347c-2099-1

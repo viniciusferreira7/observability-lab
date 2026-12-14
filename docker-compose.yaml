@@ -3,6 +3,9 @@ services:
     image: grafana/loki:main-7bfb71d
     container_name: loki
     restart: unless-stopped
+    command: ["-config.file=/etc/loki/loki.yaml", "-config.expand-env=true"]
+    volumes:
+      - ./config/loki/loki.yaml:/etc/loki/loki.yaml
     ports:
       - 3100:3100
       - 7946
